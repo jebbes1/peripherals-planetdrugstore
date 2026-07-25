@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Peripherals Receiving Copy — Planet Drugstore</title>
+<style>
+  :root{
+    --navy:#1c2a52;
+    --navy-dark:#131d3b;
+    --red:#d61f2c;
+    --red-dark:#a5151f;
+    --paper:#fbfaf7;
+    --line:#c7cbd6;
+    --ink:#20263a;
+    --muted:#6b7180;
+    --good:#1f8a4c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    font-family:'Segoe UI', Roboto, Arial, sans-serif;
+    color:var(--ink);
+    padding:24px;
+  }
+  .sheet{
+    max-width:1100px;
+    margin:0 auto;
+    border:2px solid var(--navy);
+    border-radius:4px;
+    background:#fff;
+    overflow:hidden;
+  }
+  .top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 24px;
+    border-bottom:3px solid var(--red);
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand-mark{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--red);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    flex:none;
+  }
+  .brand-mark::after{
+    content:'';
+    position:absolute;
+    width:70%;height:4px;background:#fff;
+    transform:rotate(-25deg);
+  }
+  .brand-name{
+    font-weight:800;
+    color:var(--navy);
+    line-height:1.05;
+    font-size:14px;
+    letter-spacing:0.5px;
+  }
+  .brand-name span{display:block;color:var(--red);}
+  .titles{flex:1;min-width:260px;text-align:center;}
+  .titles h1{margin:0;color:var(--navy);font-size:20px;letter-spacing:0.5px;}
+  .titles h2{margin:2px 0 0;color:var(--red);font-size:26px;letter-spacing:0.5px;}
+  .titles .sub{margin-top:4px;font-size:12px;color:var(--muted);letter-spacing:1px;}
+  .meta{
+    font-size:12.5px;
+    min-width:230px;
+  }
+  .meta label{display:block;color:var(--navy);font-weight:600;margin-top:4px;}
+  .meta input[type=text]{
+    width:100%;border:none;border-bottom:1px solid var(--line);
+    background:transparent;font-size:13px;padding:2px 0;color:var(--ink);
+  }
+  .event-row{display:flex;gap:14px;margin-top:6px;align-items:center;}
+  .event-row label{display:flex;align-items:center;gap:5px;font-weight:600;color:var(--navy);margin:0;}
+
+  .bands{display:flex;flex-wrap:wrap;}
+  .band{flex:1;min-width:320px;padding:16px 24px;}
+  .band + .band{border-left:1px solid var(--line);}
+  .band-title{
+    background:var(--navy);color:#fff;font-weight:700;font-size:13px;
+    text-align:center;padding:8px;letter-spacing:1px;border-radius:3px;margin-bottom:12px;
+  }
+  .field-row{display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap;}
+  .field{flex:1;min-width:140px;}
+  .field label{display:block;font-size:11.5px;color:var(--navy);font-weight:700;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.3px;}
+  .field input{
+    width:100%;border:none;border-bottom:1px solid var(--line);
+    padding:4px 2px;font-size:13.5px;background:transparent;color:var(--ink);
+  }
+  .field input:focus{outline:none;border-bottom:1px solid var(--red);}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .items-wrap{padding:16px 24px;overflow-x:auto;}
+  .section-label{
+    background:var(--red);color:#fff;font-weight:700;font-size:12.5px;
+    padding:6px 10px;letter-spacing:0.5px;margin:18px 0 0;border-radius:3px 3px 0 0;
+  }
+  th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:middle;}
+  thead th{background:var(--navy);color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:0.3px;}
+  .grp-before thead th{background:#33437a;}
+  .grp-after thead th{background:#5a2830;}
+  td input[type=text]{width:100%;border:none;background:transparent;font-size:12.5px;padding:2px;}
+  td input[type=text]:focus{outline:1px solid var(--red);border-radius:2px;}
+  td.item-name{font-weight:600;}
+  td.qty{text-align:center;font-weight:700;color:var(--navy);}
+  input[type=checkbox]{width:17px;height:17px;accent-color:var(--red);cursor:pointer;}
+  .chk-cell{text-align:center;}
+
+  .asset-table td, .asset-table th{font-size:12px;}
+
+  .notes{padding:16px 24px;}
+  .notes textarea{
+    width:100%;min-height:60px;border:1px solid var(--line);border-radius:4px;
+    padding:8px;font-family:inherit;font-size:13px;resize:vertical;
+  }
+
+  .ack{padding:12px 24px 4px;font-size:12px;color:var(--muted);display:flex;gap:24px;flex-wrap:wrap;}
+  .ack div{flex:1;min-width:260px;text-align:center;font-style:italic;}
+
+  .sign-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 24px 20px;}
+  .sign-block{border-left:1px solid var(--line);padding:10px 14px;}
+  .sign-block:first-child{border-left:none;}
+  .sign-block h4{margin:0 0 10px;color:var(--navy);font-size:12px;text-align:center;letter-spacing:0.3px;}
+  .sign-block .sline{margin-bottom:14px;}
+  .sign-block .sline label{display:block;font-size:10.5px;color:var(--muted);margin-bottom:2px;}
+  .sign-block .sline input{width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;font-size:12.5px;padding:2px 0;}
+
+  .footer-info{
+    display:flex;gap:20px;padding:16px 24px 8px;flex-wrap:wrap;font-size:11.5px;color:var(--ink);
+  }
+  .footer-info .col{flex:1;min-width:260px;}
+  .footer-info h5{margin:0 0 6px;color:var(--red);font-size:12px;}
+  .footer-info ul{margin:0;padding-left:16px;}
+  .footer-info li{margin-bottom:3px;}
+  .guide-row{display:flex;gap:8px;margin-bottom:3px;}
+  .guide-row b{color:var(--navy);min-width:90px;display:inline-block;}
+
+  .thanks{
+    text-align:center;color:var(--red);font-weight:700;font-size:13px;
+    padding:14px;border-top:2px solid var(--red);letter-spacing:0.3px;
+  }
+
+  .row-actions{display:flex;justify-content:flex-end;margin:8px 0;}
+  .icon-btn{
+    border:1px solid var(--line);background:#fff;color:var(--navy);
+    border-radius:5px;padding:5px 12px;font-size:12px;cursor:pointer;font-weight:600;
+  }
+  .icon-btn:hover{background:#f0f2f8;}
+  .del-btn{
+    border:none;background:transparent;color:var(--red);cursor:pointer;
+    font-size:16px;font-weight:700;line-height:1;padding:0 4px;
+  }
+  .del-btn:hover{opacity:0.6;}
+  td.item-name input, td.qty input{width:100%;border:none;background:transparent;font-size:12.5px;padding:2px;font-weight:600;}
+  td.qty input{text-align:center;color:var(--navy);}
+  td.no-cell{text-align:center;color:var(--muted);font-size:11.5px;}
+  td.del-cell{text-align:center;width:28px;}
+
+  .toolbar{
+    max-width:1100px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:10px;
+  }
+  .btn{
+    border:none;border-radius:6px;padding:9px 16px;font-size:13px;font-weight:600;
+    cursor:pointer;background:var(--navy);color:#fff;
+  }
+  .btn.red{background:var(--red);}
+  .btn:hover{opacity:0.9;}
+  .status{font-size:12px;color:var(--muted);align-self:center;}
+
+  @media print{
+    body{padding:0;background:#fff;}
+    .toolbar{display:none;}
+    .sheet{border:1px solid #000;}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="status" id="status"></span>
+  <button class="btn" id="saveBtn">Save</button>
+  <button class="btn red" id="printBtn">Print</button>
+</div>
+
+<div class="sheet">
+
+  <div class="top">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-name">PLANET<span>DRUGSTORE</span></div>
+    </div>
+    <div class="titles">
+      <h1>CLCN MEDICAL MISSION &amp; PEOPLES DAY</h1>
+      <h2>PERIPHERALS RECEIVING COPY</h2>
+      <div class="sub">FOR BEFORE AND AFTER USE</div>
+    </div>
+    <div class="meta">
+      <label>Control No.</label><input type="text" id="controlNo">
+      <label>Date</label><input type="text" id="metaDate" placeholder="MM/DD/YYYY">
+      <label>Venue / Location</label><input type="text" id="venue">
+      <div class="event-row">
+        <label><input type="checkbox" id="evMission"> Medical Mission</label>
+        <label><input type="checkbox" id="evPeoples"> Peoples Day</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="bands">
+    <div class="band">
+      <div class="band-title">RELEASED BEFORE USE (ISSUED)</div>
+      <div class="field-row">
+        <div class="field"><label>Date Issued</label><input type="text" id="dateIssued"></div>
+        <div class="field"><label>Time</label><input type="text" id="timeIssued"></div>
+      </div>
+      <div class="field-row"><div class="field"><label>Issued To (Name)</label><input type="text" id="issuedTo"></div></div>
+      <div class="field-row"><div class="field"><label>Team / Department</label><input type="text" id="teamIssued"></div></div>
+      <div class="field-row"><div class="field"><label>Contact No.</label><input type="text" id="contactIssued"></div></div>
+    </div>
+    <div class="band">
+      <div class="band-title">RETURNED AFTER USE</div>
+      <div class="field-row">
+        <div class="field"><label>Date Returned</label><input type="text" id="dateReturned"></div>
+        <div class="field"><label>Time</label><input type="text" id="timeReturned"></div>
+      </div>
+      <div class="field-row"><div class="field"><label>Returned By (Name)</label><input type="text" id="returnedBy"></div></div>
+      <div class="field-row"><div class="field"><label>Team / Department</label><input type="text" id="teamReturned"></div></div>
+      <div class="field-row"><div class="field"><label>Contact No.</label><input type="text" id="contactReturned"></div></div>
+    </div>
+  </div>
+
+  <div class="items-wrap">
+    <table id="itemsTable">
+      <thead>
+        <tr>
+          <th rowspan="2">No.</th>
+          <th rowspan="2">Peripheral Item</th>
+          <th rowspan="2">Qty</th>
+          <th colspan="4" class="grp-before">BEFORE USE (ISSUED)</th>
+          <th colspan="4" class="grp-after">AFTER USE (RETURNED)</th>
+          <th rowspan="2">Remarks (Damage / Missing / Others)</th>
+        </tr>
+        <tr>
+          <th class="grp-before">Received Qty</th>
+          <th class="grp-before">Condition</th>
+          <th class="grp-before">Remarks</th>
+          <th class="grp-after">Released Qty</th>
+          <th class="grp-after">Condition</th>
+          <th class="grp-after">Remarks</th>
+          <th style="width:26px;"></th>
+        </tr>
+      </thead>
+      <tbody id="itemsBody"></tbody>
+    </table>
+    <div class="row-actions"><button class="icon-btn" id="addItemBtn">+ Add peripheral item</button></div>
+  </div>
+
+  <div class="items-wrap" style="padding-top:0;">
+    <div class="section-label">ASSET / SERIAL NUMBER DETAILS (IF APPLICABLE)</div>
+    <table class="asset-table">
+      <thead>
+        <tr><th style="width:36px;">No.</th><th>Peripheral Item</th><th>Serial / Asset No.</th><th>Others (Model / ID)</th><th>Remarks</th><th style="width:26px;"></th></tr>
+      </thead>
+      <tbody id="assetBody"></tbody>
+    </table>
+    <div class="row-actions"><button class="icon-btn" id="addAssetBtn">+ Add asset row</button></div>
+  </div>
+
+  <div class="notes">
+    <div class="section-label" style="margin-top:0;">NOTES / OBSERVATIONS</div>
+    <textarea id="notes" placeholder="Write any notes or observations here..."></textarea>
+  </div>
+
+  <div class="ack">
+    <div>"I hereby acknowledge that the items listed above are received in good condition and will be returned in the same condition unless otherwise stated."</div>
+    <div>"I hereby acknowledge that the items listed above are returned and accounted for."</div>
+  </div>
+
+  <div class="sign-grid">
+    <div class="sign-block">
+      <h4>ISSUED BY<br>(CLCN IT / Logistics)</h4>
+      <div class="sline"><label>Name</label><input type="text" id="s1name"></div>
+      <div class="sline"><label>Signature</label><input type="text" id="s1sig"></div>
+      <div class="sline"><label>Date / Time</label><input type="text" id="s1dt"></div>
+    </div>
+    <div class="sign-block">
+      <h4>RECEIVED BY<br>(User / Team)</h4>
+      <div class="sline"><label>Name</label><input type="text" id="s2name"></div>
+      <div class="sline"><label>Signature</label><input type="text" id="s2sig"></div>
+      <div class="sline"><label>Date / Time</label><input type="text" id="s2dt"></div>
+    </div>
+    <div class="sign-block">
+      <h4>RETURNED BY<br>(User / Team)</h4>
+      <div class="sline"><label>Name</label><input type="text" id="s3name"></div>
+      <div class="sline"><label>Signature</label><input type="text" id="s3sig"></div>
+      <div class="sline"><label>Date / Time</label><input type="text" id="s3dt"></div>
+    </div>
+    <div class="sign-block">
+      <h4>RECEIVED &amp; CHECKED BY<br>(CLCN IT / Logistics)</h4>
+      <div class="sline"><label>Name</label><input type="text" id="s4name"></div>
+      <div class="sline"><label>Signature</label><input type="text" id="s4sig"></div>
+      <div class="sline"><label>Date / Time</label><input type="text" id="s4dt"></div>
+    </div>
+  </div>
+
+  <div class="footer-info">
+    <div class="col">
+      <h5>IMPORTANT REMINDERS</h5>
+      <ul>
+        <li>Ensure all peripherals and accessories are complete before and after use.</li>
+        <li>Report immediately any damage, defect, or missing item.</li>
+        <li>Handle all equipment with care. You are accountable for all items issued to you.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h5>CONDITION GUIDE</h5>
+      <div class="guide-row"><b>GOOD</b> Fully functional, no visible damage</div>
+      <div class="guide-row"><b>FAIR</b> Minor signs of use, fully functional</div>
+      <div class="guide-row"><b>NEEDS REPAIR</b> With issue(s), needs repair/maintenance</div>
+    </div>
+  </div>
+
+  <div class="thanks">THANK YOU FOR YOUR COOPERATION AND GOOD STEWARDSHIP.</div>
+
+</div>
+
+<script>
+// Starting rows are just sample defaults — fully editable, addable, and removable.
+let itemRows = [
+  {item:"Laptop with Charger and bag", qty:"2", bRecv:false, bCond:"", bRmk:"", aRel:false, aCond:"", aRmk:"", rmk:""},
+  {item:"Mouse", qty:"2", bRecv:false, bCond:"", bRmk:"", aRel:false, aCond:"", aRmk:"", rmk:""},
+  {item:"POS Printer with usb and power cable", qty:"2", bRecv:false, bCond:"", bRmk:"", aRel:false, aCond:"", aRmk:"", rmk:""},
+  {item:"Document Printer with usb and power cable", qty:"1", bRecv:false, bCond:"", bRmk:"", aRel:false, aCond:"", aRmk:"", rmk:""},
+  {item:"DITO Router", qty:"1", bRecv:false, bCond:"", bRmk:"", aRel:false, aCond:"", aRmk:"", rmk:""},
+  {item:"Extension", qty:"2", bRecv:false, bCond:"", bRmk:"", aRel:false, aCond:"", aRmk:"", rmk:""},
+];
+let assetRows = [
+  {item:"", serial:"", model:"", rmk:""},
+  {item:"", serial:"", model:"", rmk:""},
+];
+
+const itemsBody = document.getElementById('itemsBody');
+const assetBody = document.getElementById('assetBody');
+
+function renderItems(){
+  itemsBody.innerHTML = '';
+  itemRows.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="no-cell">${i+1}</td>
+      <td class="item-name"><input type="text" placeholder="Item name" value="${escapeAttr(row.item)}" data-field="item"></td>
+      <td class="qty"><input type="text" placeholder="Qty" value="${escapeAttr(row.qty)}" data-field="qty"></td>
+      <td class="chk-cell"><input type="checkbox" data-field="bRecv" ${row.bRecv?'checked':''}></td>
+      <td><input type="text" placeholder="Good/Fair/Needs Repair" value="${escapeAttr(row.bCond)}" data-field="bCond"></td>
+      <td><input type="text" value="${escapeAttr(row.bRmk)}" data-field="bRmk"></td>
+      <td class="chk-cell"><input type="checkbox" data-field="aRel" ${row.aRel?'checked':''}></td>
+      <td><input type="text" placeholder="Good/Fair/Needs Repair" value="${escapeAttr(row.aCond)}" data-field="aCond"></td>
+      <td><input type="text" value="${escapeAttr(row.aRmk)}" data-field="aRmk"></td>
+      <td><input type="text" value="${escapeAttr(row.rmk)}" data-field="rmk"></td>
+      <td class="del-cell"><button class="del-btn" title="Remove row" data-idx="${i}">×</button></td>
+    `;
+    tr.querySelectorAll('input').forEach(inp=>{
+      inp.addEventListener('input', ()=>{
+        const f = inp.dataset.field;
+        itemRows[i][f] = inp.type === 'checkbox' ? inp.checked : inp.value;
+      });
+    });
+    tr.querySelector('.del-btn').addEventListener('click', ()=>{
+      itemRows.splice(i,1);
+      renderItems();
+    });
+    itemsBody.appendChild(tr);
+  });
+}
+
+function renderAssets(){
+  assetBody.innerHTML = '';
+  assetRows.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="no-cell">${i+1}</td>
+      <td><input type="text" value="${escapeAttr(row.item)}" data-field="item"></td>
+      <td><input type="text" value="${escapeAttr(row.serial)}" data-field="serial"></td>
+      <td><input type="text" value="${escapeAttr(row.model)}" data-field="model"></td>
+      <td><input type="text" value="${escapeAttr(row.rmk)}" data-field="rmk"></td>
+      <td class="del-cell"><button class="del-btn" title="Remove row" data-idx="${i}">×</button></td>
+    `;
+    tr.querySelectorAll('input').forEach(inp=>{
+      inp.addEventListener('input', ()=>{
+        assetRows[i][inp.dataset.field] = inp.value;
+      });
+    });
+    tr.querySelector('.del-btn').addEventListener('click', ()=>{
+      assetRows.splice(i,1);
+      renderAssets();
+    });
+    assetBody.appendChild(tr);
+  });
+}
+
+function escapeAttr(s){
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
+
+document.getElementById('addItemBtn').addEventListener('click', ()=>{
+  itemRows.push({item:"", qty:"", bRecv:false, bCond:"", bRmk:"", aRel:false, aCond:"", aRmk:"", rmk:""});
+  renderItems();
+});
+document.getElementById('addAssetBtn').addEventListener('click', ()=>{
+  assetRows.push({item:"", serial:"", model:"", rmk:""});
+  renderAssets();
+});
+
+renderItems();
+renderAssets();
+
+// Header/meta/signature fields (still simple id-based fields, these are fixed labels on the real form)
+function collectFields(){
+  const data = {};
+  document.querySelectorAll('.top input[id], .bands input[id], .notes textarea[id], .sign-grid input[id]').forEach(el=>{
+    data[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+  });
+  return data;
+}
+function applyFields(data){
+  if(!data) return;
+  Object.keys(data).forEach(key=>{
+    const el = document.getElementById(key);
+    if(!el) return;
+    if(el.type === 'checkbox') el.checked = !!data[key];
+    else el.value = data[key];
+  });
+}
+
+const STORAGE_KEY = 'peripherals-form:current';
+const statusEl = document.getElementById('status');
+
+async function saveForm(){
+  try{
+    const payload = {
+      fields: collectFields(),
+      itemRows: itemRows,
+      assetRows: assetRows,
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    statusEl.textContent = 'Saved ✓';
+    setTimeout(()=>statusEl.textContent='', 2000);
+  }catch(e){
+    statusEl.textContent = 'Save error';
+    console.error(e);
+  }
+}
+async function loadForm(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const payload = JSON.parse(raw);
+      applyFields(payload.fields);
+      if(Array.isArray(payload.itemRows) && payload.itemRows.length){
+        itemRows = payload.itemRows;
+        renderItems();
+      }
+      if(Array.isArray(payload.assetRows) && payload.assetRows.length){
+        assetRows = payload.assetRows;
+        renderAssets();
+      }
+      statusEl.textContent = 'Loaded saved data';
+      setTimeout(()=>statusEl.textContent='', 2000);
+    }
+  }catch(e){
+    // no saved data yet, that's fine
+  }
+}
+
+document.getElementById('saveBtn').addEventListener('click', saveForm);
+document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+loadForm();
+</script>
+
+</body>
+</html>
